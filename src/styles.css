@@ -1,1 +1,41 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+  --bg-deep: #1a1c2c;
+  --bg-panel: #242642;
+  --bg-panel-light: #333c57;
+  --accent-blue: #41a6f6;
+  --accent-orange: #ef7d57;
+  --accent-gold: #ffcd75;
+  --accent-green: #38b764;
+  --text-light: #f4f4f4;
+  --text-muted: #8b95b8;
+  --border: #4a5480;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-deep);
+  color: var(--text-light);
+  font-family: 'JetBrains Mono', monospace;
+  image-rendering: pixelated;
+}
+
+.pixel-font {
+  font-family: 'Press Start 2P', monospace;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

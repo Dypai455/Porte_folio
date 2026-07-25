@@ -1,0 +1,26 @@
+.title-section{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.title-name{
+    font-size: 26px;
+    color: var(--text-light);
+    margin-bottom: 14px;
+    font-family: 'Press Start 2P';
+}
+.title-tag { 
+    font-size: 11px; 
+    color: var(--accent-orange); 
+    margin-bottom: 40px; 
+}
+.press-start { font-size: 12px; 
+    color: 
+    var(--accent-gold); 
+}
+.blink { 
+    animation: blink 1.1s steps(1) infinite; 
+}
+@keyframes blink { 50% { opacity: 0; } }

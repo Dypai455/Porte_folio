@@ -1,0 +1,28 @@
+.hud {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+    display: flex; align-items: center; gap: 16px;
+    padding: 10px 18px;
+    background: rgba(26, 28, 44, 0.9);
+    border-bottom: 3px solid var(--border);
+}
+.hud-level {
+    font-size: 10px; color: var(--accent-gold); white-space: nowrap;
+}
+.hud-bar-track {
+    flex: 1; height: 14px;
+    background: var(--bg-panel);
+    border: 2px solid var(--border);
+    overflow: hidden;
+}
+.hud-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+    transition: width .1s linear;
+}
+.hud-chapter {
+    font-size: 11px; color: var(--text-muted);
+    white-space: nowrap; min-width: 150px; text-align: right;
+}
+@media (max-width: 640px) {
+    .hud-chapter { display: none; }
+}

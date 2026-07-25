@@ -1,12 +1,20 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component} from '@angular/core';
+import { HubBar } from './Components/hub-bar/hub-bar';
+import { ChapterStats } from './Components/chapter-stats/chapter-stats';
+import { ChapterTitle } from './Components/chapter-title/chapter-title';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [HubBar, ChapterStats, ChapterTitle],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('Porte_folio');
+  currentChapter = 0;
+  currentLabel = 'NOUVELLE PARTIE';
+
+  onChapterEnter(evt: { id: number; label: string }): void {
+    this.currentChapter = evt.id;
+    this.currentLabel = evt.label;
+  }
 }

@@ -1,0 +1,28 @@
+.maincadre{
+  width: 100%;
+  gap: 20px;
+  display: flex;
+  justify-content: center;
+}
+.picture{
+  position: relative; max-width: 450px;
+  border: 3px solid var(--border); background: var(--bg-panel);
+ 
+}
+.chapter-section {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 100px 24px 60px;
+}
+.frame {
+  position: relative; max-width: 720px;
+  border: 3px solid var(--border); background: var(--bg-panel);
+  padding: 40px 32px;
+}
+h2 { font-size: 15px; color: var(--accent-blue); margin-bottom: 24px; }
+p { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; }
+  .stat-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .stat-label { width: 150px; font-size: 11px; color: var(--text-light); flex-shrink: 0; }
+  .stat-track { flex: 1; height: 18px; background: var(--bg-deep); border: 2px solid var(--border); overflow: hidden; }
+  .stat-fill { height: 100%; background: var(--accent-green); transition: width 1.2s ease; }
+  .stat-value { width: 40px; font-size: 11px; color: var(--accent-gold); text-align: right; flex-shrink: 0; }
+img { width: 400px; height: 400px;}

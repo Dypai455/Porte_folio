@@ -1,0 +1,18 @@
+    :host {
+      display: block;
+    }
+    .crt-overlay {
+      position: fixed; inset: 0; pointer-events: none; z-index: 50;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.12) 0px,
+        rgba(0,0,0,0.12) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      mix-blend-mode: multiply;
+    }
+    .vignette {
+      position: fixed; inset: 0; pointer-events: none; z-index: 49;
+      box-shadow: inset 0 0 180px rgba(0,0,0,0.65);
+    }

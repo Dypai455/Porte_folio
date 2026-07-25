@@ -1,0 +1,7 @@
+<div class="hud">
+    <div class="hud-level pixel-font">LVL {{ currentChapter }}</div>
+    <div class="hud-bar-track">
+        <div class="hud-bar-fill" [style.width.%]="scroll.progress()"></div>
+    </div>
+    <div class="hud-chapter">{{ currentLabel }}</div>
+</div>
