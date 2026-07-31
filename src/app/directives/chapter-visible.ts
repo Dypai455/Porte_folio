@@ -6,6 +6,7 @@ import { Directive, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output }
 export class ChapterVisible implements OnInit, OnDestroy {
   @Input() chapterId!: number;
   @Input() chapterLabel = '';
+  @Input() chapterThreshold = 0.5;
   @Output() chapterEnter = new EventEmitter<{ id: number; label: string }>();
 
   private observer?: IntersectionObserver;
@@ -21,7 +22,7 @@ export class ChapterVisible implements OnInit, OnDestroy {
           }
         });
       },
-      { threshold: 0.5 }
+      { threshold: this.chapterThreshold }
     );
     this.observer.observe(this.el.nativeElement);
   }

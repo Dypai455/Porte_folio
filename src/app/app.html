@@ -1,4 +1,4 @@
-<app-hub-bar></app-hub-bar>
+<app-hub-bar [currentChapter]="currentChapter" [currentLabel]="currentLabel"></app-hub-bar>
 <app-chapter-title (enter)="onChapterEnter($event)"></app-chapter-title>
-<app-chapter-stats></app-chapter-stats>
-<!-- ouble pas que tu dois rajouter l'animation trop stylé avec ton personnag et la transition sur tes hobbies -->
+<app-chapter-stats (enter)="onChapterEnter($event)"></app-chapter-stats>
+<app-chapter-competences (enter)="onChapterEnter($event)"></app-chapter-competences>

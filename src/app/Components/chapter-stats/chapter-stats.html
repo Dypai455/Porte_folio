@@ -1,4 +1,4 @@
-<section appChapterVisible [chapterId]="1" chapterLabel="CRÉATION DE PERSONNAGE" (chapterEnter)="onEnter($event)">
+<section appChapterVisible [chapterId]="1" chapterLabel="CREATION DE PERSONNAGE" [chapterThreshold]="0.15" (chapterEnter)="enter.emit($event)" >
   <div #scrollContainer class="scroll-container">
     <div class="sticky-stage">
       <div class="chapter-content">

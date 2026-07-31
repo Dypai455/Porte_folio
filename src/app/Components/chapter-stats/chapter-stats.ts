@@ -55,25 +55,25 @@ export class ChapterStats implements AfterViewInit, OnDestroy {
     {
       key: 'musique',
       title: 'Musique',
-      description: 'La musique m’aide à garder le rythme et à trouver des idées quand je travaille sur une interface ou un projet créatif.',
+      description: "La musique m’aide à garder le rythme et à trouver des idées quand je travaille sur une interface, projet créatif ou quand je joue a des jeux vidéos. j'ecoute tout type de musique je n'ai pas forcement de préférence mais j'ai une grande attirance pour la pop americaine",
       iconPath: 'M4 3h16v2H4zm0 12h6v2H4zM2 5h2v10H2zm18 0h2v8h-2zM5 9h2v2H5zm3-2h2v6H8zm6 0h2v4h-2zm-3 2h2v3h-2zm5 4h2v2h-2zm0 8h2v2h-2zm-4-4h2v2h-2zm8 0h2v2h-2zm-6-2h2v2h-2zm4 0h2v2h-2zm0 4h2v2h-2zm-4 0h2v2h-2z',
     },
     {
       key: 'dessin',
       title: 'Dessin',
-      description: 'Le dessin me sert à prototyper des idées, des personnages et des ambiances avant de les transformer en écran.',
+      description: "Le dessin me permet de m'évadé de penser a moi pour un moment et d'exprimer avec des images ce que je ressens. j'aime bien dessiner des paysages et des personnages de manga.",
       iconPath: 'M10 22H8v-2h2v2Zm8 0h-2v-2h2v2ZM4 18h2v2H2v-4h2v2Zm12 2h-2v-2h2v2Zm4 0h-2v-2h2v2ZM8 18H6v-2h2v2Zm6 0h-2v-2h2v2Zm8 0h-2v-2h2v2ZM6 16H4v-2h2v2Zm4 0H8v-2h2v2Zm6 0h-2v-2h2v2Zm4 0h-2v-2h2v2ZM8 14H6v-2h2v2Zm4 0h-2v-2h2v2Zm6 0h-2v-2h2v2Zm-8-2H8v-2h2v2Zm4 0h-2v-2h2v2Zm8 0h-2v-2h2v2Zm-10-2h-2V8h2v2Zm8-4h-2v2h-2v2h-2V8h-2V6h2V4h2V2h4v4ZM6 8H4V6h2v2ZM4 6H2V4h2v2Zm4 0H6V4h2v2ZM6 4H4V2h2v2Z',
     },
     {
       key: 'cuisine',
       title: 'Cuisine',
-      description: 'J’aime la cuisine pour le côté précis et créatif: tester, ajuster et obtenir un résultat propre au final.',
+      description: "Mon amour pour la cuisine elle viens de mon amour pour la nourriture de de mon envie en général de faire plaisir au gens que j'aime. Faire de petits plats et voir la reaction des gens est l'une des choses que j'aime le plus dans la vie.",
       iconPath: 'M18 19h-6v-2h6v2ZM4 9h2v2H4v2h2v2H4v2H2V7h2v2Zm8 8h-2v-2h2v2Zm8 0h-2v-2h2v2Zm-10-2H8v-2h2v2Zm12 0h-2V9h2v6ZM8 13H6v-2h2v2Zm9-1h-2v-2h2v2Zm-7-1H8V9h2v2Zm2-2h-2V7h2v2Zm8 0h-2V7h2v2Zm-2-2h-6V5h6v2Z',
     },
     {
       key: 'jeux vidéo',
       title: 'Jeux vidéo',
-      description: 'Les jeux vidéo nourrissent mon sens du timing, de la progression et de l’expérience utilisateur.',
+      description: "Les jeux vidéos pour moi representent une grande partie de mon enfance et de ma personnalité. Ma perseverance et ma curiosité viennent en grande partie de mon amour pour les jeux et du temps que j'y ai passé. Les jeux vidéos sont pour ainsi dire une grande partie de ma vie et de ce que je suis aujourd'hui. ",
       iconPath: 'M20 20H4v-2h16v2ZM4 18H2V6h2v12Zm18 0h-2V6h2v12Zm-12-7h2v2h-2v2H8v-2H6v-2h2V9h2v2Zm8 4h-2v-2h2v2Zm-2-4h-2V9h2v2Zm4-5H4V4h16v2Z',
     },
   ];
