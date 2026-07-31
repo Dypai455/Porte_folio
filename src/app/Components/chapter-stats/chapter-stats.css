@@ -135,6 +135,7 @@ svg{
 }
 h3{
   color: var(--accent-blue);
+  font-family: 'Press Start 2P', monospace;
   padding: 0px;
   margin: 0px;
 }
