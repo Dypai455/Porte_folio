@@ -5,24 +5,227 @@
   justify-content: center;
 }
 .picture{
-  position: relative; max-width: 450px;
-  border: 3px solid var(--border); background: var(--bg-panel);
+  position: relative; 
+  max-width: 450px;
+  border: 3px solid var(--border); 
+  background: var(--bg-panel);
  
 }
 .chapter-section {
-  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; 
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  justify-content: center;
   padding: 100px 24px 60px;
 }
+.chapter-title { 
+  width: 100%;
+  gap: 20px;
+  display: flex;
+  justify-content: center;
+}
 .frame {
-  position: relative; max-width: 720px;
-  border: 3px solid var(--border); background: var(--bg-panel);
+  position: relative; 
+  max-height: 400px;
+  max-width: 720px;
+  border: 3px solid var(--border); 
+  background: var(--bg-panel);
   padding: 40px 32px;
 }
-h2 { font-size: 15px; color: var(--accent-blue); margin-bottom: 24px; }
-p { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; }
-  .stat-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-  .stat-label { width: 150px; font-size: 11px; color: var(--text-light); flex-shrink: 0; }
-  .stat-track { flex: 1; height: 18px; background: var(--bg-deep); border: 2px solid var(--border); overflow: hidden; }
-  .stat-fill { height: 100%; background: var(--accent-green); transition: width 1.2s ease; }
-  .stat-value { width: 40px; font-size: 11px; color: var(--accent-gold); text-align: right; flex-shrink: 0; }
-img { width: 400px; height: 400px;}
+h1 { 
+  color: var(--accent-blue); 
+  margin-bottom: 24px; 
+}
+p { 
+  font-size: 14px; 
+  color: var(--text-muted); 
+  margin-bottom: 28px; 
+}
+  
+.stat-row { 
+  display: flex; 
+  align-items: center; 
+  gap: 14px; 
+  margin-bottom: 18px; 
+}
+  
+.stat-label { 
+  width: 150px; 
+  font-size: 11px; 
+  color: var(--text-light); 
+  flex-shrink: 0; 
+}
+
+.stat-track { 
+  flex: 1; 
+  height: 18px; 
+  background: var(--bg-deep); 
+  border: 2px solid var(--border); 
+  overflow: hidden; 
+}
+
+.stat-fill { 
+  height: 100%; 
+  background: var(--accent-green); 
+  transition: width 1.2s ease; 
+}
+
+.stat-value { 
+  width: 40px; 
+  font-size: 11px; 
+  color: var(--accent-gold); 
+  text-align: right; 
+  flex-shrink: 0; }
+
+
+canvas { 
+  width: 400px; 
+  height: 400px;
+}
+
+.scroll-container {
+  position: relative;
+  height: 400vh; 
+}
+.sticky-stage {
+  position: sticky;
+  top: 25%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+svg{
+  width: 50px;
+}
+.hobbies{
+  display: flex;
+  justify-content: space-evenly;
+  padding: 0px;
+}
+.hobby{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-light);
+  cursor: pointer;
+}
+.hobby-appear {
+  transform-origin: center bottom;
+  animation: hobbySpawn 720ms steps(12, end) both;
+}
+.hobby svg {
+  width: 50px;
+  transition: transform 180ms ease, filter 180ms ease, opacity 180ms ease;
+  cursor: pointer;
+}
+.hobby p {
+  margin: 0;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.hobby:hover svg {
+  transform: translateY(-2px) scale(1.08);
+  filter: drop-shadow(0 0 6px rgba(255, 205, 117, 0.95)) drop-shadow(0 0 14px rgba(255, 205, 117, 0.55));
+}
+.hobby:hover p {
+  opacity: 0;
+  transform: translateY(8px);
+}
+h3{
+  color: var(--accent-blue);
+  padding: 0px;
+  margin: 0px;
+}
+.hobby-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(7, 11, 24, 0.72);
+  backdrop-filter: blur(8px);
+}
+.hobby-modal {
+  position: relative;
+  width: min(100%, 420px);
+  border: 3px solid var(--border);
+  background: var(--bg-panel);
+  padding: 28px 24px 24px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+.hobby-modal h4 {
+  margin: 0 0 12px;
+  color: var(--accent-blue);
+  font-size: 18px;
+}
+.hobby-modal p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.hobby-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text-light);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+.hobby-modal-close:hover {
+  color: var(--accent-gold);
+}
+
+@keyframes hobbySpawn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.45) rotate(-10deg) skewX(6deg);
+    filter: saturate(0.2) brightness(2) contrast(1.5);
+    text-shadow: 0 0 0 rgba(255, 205, 117, 0);
+  }
+  24% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.22) rotate(4deg) skewX(-6deg);
+    filter: saturate(2) brightness(1.65) contrast(1.2);
+    text-shadow: 0 0 8px rgba(255, 205, 117, 0.85);
+  }
+  44% {
+    transform: translateY(0) scale(0.92) rotate(-3deg) skewX(3deg);
+    filter: saturate(1.4) brightness(1.2) contrast(1.1);
+  }
+  60% {
+    transform: translateY(-2px) scale(1.08) rotate(2deg) skewX(-2deg);
+    filter: saturate(1.8) brightness(1.35) contrast(1.15);
+  }
+  78% {
+    transform: translateY(1px) scale(0.98) rotate(-1deg);
+    filter: saturate(1.1) brightness(1.05) contrast(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+    filter: saturate(1) brightness(1);
+    text-shadow: 0 0 0 rgba(255, 205, 117, 0);
+  }
+}
+
+@keyframes hobbyFlicker {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 205, 117, 0)); }
+  20% { filter: drop-shadow(0 0 2px rgba(255, 205, 117, 0.45)) drop-shadow(0 0 8px rgba(255, 205, 117, 0.3)); }
+  40% { filter: drop-shadow(0 0 10px rgba(255, 205, 117, 0.95)) drop-shadow(0 0 18px rgba(255, 205, 117, 0.55)); }
+  60% { filter: drop-shadow(0 0 4px rgba(255, 205, 117, 0.55)) drop-shadow(0 0 12px rgba(255, 205, 117, 0.35)); }
+  80% { filter: drop-shadow(0 0 14px rgba(255, 205, 117, 1)) drop-shadow(0 0 24px rgba(255, 205, 117, 0.65)); }
+}
+
+.hobby-appear p {
+  animation: hobbySpawn 720ms steps(12, end) both;
+  text-shadow: 0 0 8px rgba(255, 205, 117, 0.2);
+}
+.hobby-modal-title{
+  font-family: 'Press Start 2P', monospace;
+}
