@@ -1,21 +1,63 @@
-<section appChapterVisible [chapterId]="2" chapterLabel="COMPETENCES" (chapterEnter)="enter.emit($event)" class="chapter-section">
+<section appChapterVisible [chapterId]="2" chapterLabel="COMPETENCES" [chapterThreshold]="0.15" (chapterEnter)="onEnter($event)" class="chapter-section">
     <div #scrollContainer class="scroll-container">
         <div class="sticky-stage">
-        <div class="chapter-content">
-            <div class="chapter-title">
-                <h1 class="pixel-font">COMPÉTENCES</h1>
-            </div>
-            <div class="maincadre">
-                <div class="frame">
-                    <p>Toutes les compétences aquises au terme d'expériences professionnelles.</p>
-                    <div>
-                        <div class="competence-tree">
-                            lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+            <div class="chapter-content">
+                <div class="chapter-title">
+                    <h1 class="pixel-font">COMPÉTENCES</h1>
+                </div>
+
+                <div class="maincadre">
+                    <div class="frame tree-frame">
+                        <p>Un arbre de compétences qui se déploie progressivement pendant le scroll.</p>
+
+                        <div class="tree-stage">
+                            <div
+                                class="tree-root node"
+                                [style.opacity]="opacityFor(rootRevealAt, 0.2)"
+                                [style.transform]="translateFor(rootRevealAt, 24, 0.2)"
+                            >
+                                <span class="node-kicker">Base</span>
+                                <h2>Maîtrise de l’ordinateur</h2>
+                                <p>Organiser l’environnement de travail, manipuler les outils de base et garder une autonomie technique.</p>
+                            </div>
+
+                            <div class="tree-spine tree-spine-root" [class.visible]="progress() >= rootRevealAt"></div>
+
+                            <div class="branch-grid">
+                                <div
+                                    *ngFor="let branch of branches; let branchIndex = index"
+                                    class="branch-column"
+                                >
+                                    <article
+                                        class="node branch-card"
+                                        [style.opacity]="opacityFor(branchRevealAt + branchIndex * 0.08, 0.18)"
+                                        [style.transform]="translateFor(branchRevealAt + branchIndex * 0.08, 22, 0.18)"
+                                    >
+                                        <span class="node-kicker">Branche</span>
+                                        <h3>{{ branch.title }}</h3>
+                                        <p>{{ branch.detail }}</p>
+                                    </article>
+
+                                    <div class="branch-link"></div>
+
+                                    <div class="child-grid is-paired">
+                                        <article
+                                            *ngFor="let leaf of branch.leaves; let leafIndex = index"
+                                            class="node leaf-card"
+                                            [style.opacity]="opacityFor(leaf.revealAt, 0.22)"
+                                            [style.transform]="translateFor(leaf.revealAt, 18, 0.22)"
+                                        >
+                                            <span class="node-kicker">Détail</span>
+                                            <h4>{{ leaf.title }}</h4>
+                                            <p>{{ leaf.detail }}</p>
+                                        </article>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
         </div>
     </div>
 </section>

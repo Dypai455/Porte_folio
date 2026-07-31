@@ -1,25 +1,206 @@
-.frame {
-  position: relative; 
-  max-height: 400px;
-  max-width: 720px;
-  border: 3px solid var(--border); 
-  background: var(--bg-panel);
-  padding: 40px 32px;
-}
 .chapter-section {
-  min-height: 100vh; 
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center; 
+  align-items: center;
   justify-content: center;
   padding: 100px 24px 60px;
 }
-h1 { 
-  color: var(--accent-blue); 
-  margin-bottom: 24px; 
+
+.frame {
+  position: relative;
+  max-width: 980px;
+  border: 3px solid var(--border);
+  background:
+    radial-gradient(circle at top, rgba(116, 160, 255, 0.12), transparent 42%),
+    linear-gradient(180deg, rgba(14, 20, 42, 0.98), rgba(10, 14, 30, 0.98));
+  padding: 40px 32px 32px;
 }
-p { 
-  font-size: 14px; 
-  color: var(--text-muted); 
-  margin-bottom: 28px; 
+
+.tree-frame p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+h1 {
+  color: var(--accent-blue);
+  margin-bottom: 24px;
+}
+
+.maincadre {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.scroll-container {
+  position: relative;
+  height: 280vh;
+}
+
+.sticky-stage {
+  position: sticky;
+  top: 14vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chapter-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tree-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  padding: 12px 0 8px;
+}
+
+.node {
+  border: 3px solid var(--border);
+  background: rgba(14, 18, 38, 0.94);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  filter: saturate(1.05);
+  transition: box-shadow 560ms ease, border-color 560ms ease, filter 560ms ease;
+  will-change: transform, opacity;
+}
+
+.node-kicker {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+}
+
+.tree-root {
+  width: min(100%, 560px);
+  text-align: center;
+  padding: 22px 26px 24px;
+}
+
+.tree-root h2,
+.branch-card h3,
+.leaf-card h4 {
+  margin: 0 0 10px;
+  font-family: 'Press Start 2P', monospace;
+  line-height: 1.45;
+  color: var(--accent-blue);
+}
+
+.tree-root h2 {
+  font-size: clamp(16px, 2vw, 24px);
+}
+
+.branch-card h3 {
+  font-size: 13px;
+}
+
+.leaf-card h4 {
+  font-size: 11px;
+}
+
+.tree-root p,
+.branch-card p,
+.leaf-card p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.tree-spine {
+  width: 3px;
+  height: 66px;
+  background: linear-gradient(180deg, rgba(109, 189, 255, 0.2), var(--accent-blue), rgba(109, 189, 255, 0));
+  transform-origin: top;
+  transform: scaleY(0);
+  opacity: 0;
+  transition: transform 600ms ease, opacity 600ms ease;
+}
+
+.tree-spine.visible {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+.branch-grid {
+  width: min(100%, 920px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 28px;
+}
+
+.branch-column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.branch-card {
+  width: min(100%, 360px);
+  padding: 22px 20px 20px;
+  text-align: left;
+}
+
+.branch-link {
+  width: 3px;
+  height: 34px;
+  background: linear-gradient(180deg, rgba(109, 189, 255, 0), var(--accent-blue));
+  transform-origin: top;
+  transform: scaleY(0);
+  opacity: 0;
+  transition: transform 520ms ease, opacity 520ms ease;
+}
+
+.branch-column.visible .branch-link {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+.child-grid {
+  width: min(100%, 360px);
+  display: grid;
+  gap: 16px;
+}
+
+.child-grid.is-paired {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 760px);
+}
+
+.leaf-card {
+  padding: 18px 16px 16px;
+}
+
+.branch-card,
+.leaf-card,
+.tree-root {
+  position: relative;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .frame {
+    padding: 32px 20px 24px;
+  }
+
+  .branch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .child-grid.is-paired {
+    grid-template-columns: 1fr;
+    width: min(100%, 360px);
+  }
 }
