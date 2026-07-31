@@ -1,25 +1,44 @@
-<section
-      appChapterVisible
-      [chapterId]="1"
-      chapterLabel="CRÉATION DE PERSONNAGE"
-      (chapterEnter)="onEnter($event)"
-      class="chapter-section">
-      <div class="maincadre">
-        <div class="picture">
-          <img src="Picture/personnage_style_pixel_art.png" alt="" srcset="">
+<section appChapterVisible [chapterId]="1" chapterLabel="CRÉATION DE PERSONNAGE" (chapterEnter)="onEnter($event)">
+  <div #scrollContainer class="scroll-container">
+    <div class="sticky-stage">
+      <div class="chapter-content">
+        <div class="chapter-title">
+          <h1 class="pixel-font">CRÉATION DE PERSONNAGE</h1>
         </div>
-        <div class="frame">
-        <h2 class="pixel-font">CRÉATION DE PERSONNAGE</h2>
-        <p>Chaque aventurier commence avec ses propres statistiques. Voici les miennes.</p>
-        <div>
-        <div class="stat-row" *ngFor="let stat of stats">
-          <div class="stat-label">{{ stat.label }}</div>
-          <div class="stat-track">
-            <div class="stat-fill" [style.width.%]="revealed() ? stat.value : 0"></div>
+        <div class="maincadre">
+          <div class="picture">
+            <canvas #stageCanvas class="stage" width="400" height="400"></canvas>
           </div>
-          <div class="stat-value">{{ stat.value }}</div>
-        </div>
+          
+          <div class="frame">
+            <p>Chaque aventurier commence avec ses propres statistiques. Voici les miennes.</p>
+            <div>
+              <div class="stat-row" *ngFor="let stat of stats">
+                <div class="stat-label">{{ stat.label }}</div>
+                <div class="stat-track">
+                  <div class="stat-fill" [style.width.%]="revealed() ? stat.value : 0"></div>
+                </div>
+                <div class="stat-value">{{ stat.value }}</div>
+              </div>
+            </div>
+            <h3>Hobbies</h3>
+            <div class="hobbies">
+              <div class="hobby hobby-appear" *ngFor="let hobby of visibleHobbies; let i = index" [style.animationDelay]="i * 120 + 'ms'">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="#ffcd75" viewBox="0 0 24 24" (click)="openHobby(hobby.key)"><path [attr.d]="hobby.iconPath"></path></svg>
+                <p>{{ hobby.key }}</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      </div>
-    </section>
+    </div>
+  </div>
+
+  <div *ngIf="selectedHobby() as hobby" class="hobby-modal-backdrop" (click)="closeHobby()">
+    <div class="hobby-modal" (click)="$event.stopPropagation()">
+      <button type="button" class="hobby-modal-close" (click)="closeHobby()">×</button>
+      <h4 class="hobby-modal-title">{{ hobby.title }}</h4>
+      <p>{{ hobby.description }}</p>
+    </div>
+  </div>
+</section>
