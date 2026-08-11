@@ -1,0 +1,66 @@
+<section
+	class="music-player"
+	[class.is-collapsed]="isCollapsed()"
+	[class.is-muted]="isMuted()"
+	[class.is-pinned]="isPinnedOpen()"
+	aria-label="Lecteur de musique"
+>
+	<audio
+		#audioPlayer
+		class="audio-player"
+		[src]="trackSrc"
+		preload="metadata"
+		loop
+		(play)="onAudioPlay()"
+		(pause)="onAudioPause()"
+		(loadedmetadata)="onAudioLoaded()"
+		(error)="onAudioError()"
+	></audio>
+
+
+
+	<div class="music-panel">
+		<div class="cassette-shell">
+			<div class="cassette-top">
+				<div class="music-header">
+					<span class="music-title pixel-font">LECTEUR</span>
+					<span class="music-state">{{ playerState() }}</span>
+				</div>
+				<div class="cassette-screws" aria-hidden="true">
+					<span></span>
+					<span></span>
+					<span></span>
+					<span></span>
+				</div>
+			</div>
+
+			<div class="cassette-window" aria-hidden="true">
+				<span class="cassette-reel reel-left"></span>
+				<span class="cassette-tape"></span>
+				<span class="cassette-reel reel-right"></span>
+			</div>
+
+			<div class="music-meter" aria-hidden="true">
+				<span></span>
+				<span></span>
+				<span></span>
+				<span></span>
+				<span></span>
+				<span></span>
+			</div>
+
+			<p class="music-copy">
+				lecture de .... by yoshi
+			</p>
+
+			<div class="music-controls">
+				<button type="button" class="music-button" (click)="toggleMuted()">
+					{{ isMuted() ? 'SON ON' : 'SON OFF' }}
+				</button>
+				<button type="button" class="music-button is-secondary" (click)="restartTrack()">
+					REPLAY
+				</button>
+			</div>
+		</div>
+	</div>
+</section>

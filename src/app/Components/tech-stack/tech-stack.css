@@ -1,0 +1,212 @@
+.chapter-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px 60px;
+} 
+.chapter-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.maincadre {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.scroll-container {
+  position: relative;
+  height: 80vh;
+}
+.sticky-stage {
+  position: sticky;
+  top: 25%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.intro-copy {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+h1 {
+  color: var(--accent-blue);
+  margin-bottom: 24px;
+}
+
+.frame {
+  position: relative;
+  max-width: 1080px;
+  border: 3px solid var(--border);
+  background:
+    radial-gradient(circle at top, rgba(116, 160, 255, 0.18), transparent 38%),
+    radial-gradient(circle at 70% 0%, rgba(255, 205, 117, 0.14), transparent 22%),
+    linear-gradient(180deg, rgba(12, 18, 38, 0.99), rgba(8, 12, 26, 0.99));
+  padding: 40px 32px 32px;
+  overflow: hidden;
+}
+
+.tech-stack-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tech-card {
+  position: relative;
+  border: 3px solid var(--border);
+  background:
+    linear-gradient(180deg, rgba(27, 35, 63, 0.98), rgba(10, 14, 30, 0.98)),
+    radial-gradient(circle at top, rgba(109, 189, 255, 0.15), transparent 45%);
+  padding: 20px 16px 18px;
+  color: var(--text-light);
+  text-align: left;
+  overflow: hidden;
+  animation: arcadeFloat 3.4s ease-in-out infinite;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, filter 220ms ease;
+}
+
+.tech-card::before,
+.tech-card::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.tech-card::before {
+  inset: 0;
+  background: linear-gradient(135deg, rgba(109, 189, 255, 0.16), transparent 40%, rgba(255, 205, 117, 0.08));
+  opacity: 0.85;
+}
+
+.tech-card::after {
+  left: -20%;
+  top: 0;
+  width: 140%;
+  height: 14px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateY(-20px) skewX(-24deg);
+  animation: arcadeScan 2.8s linear infinite;
+}
+
+.tech-card h3,
+.tech-card p,
+.card-index,
+.tech-list {
+  position: relative;
+  z-index: 1;
+}
+
+.tech-card h3 {
+  margin: 0 0 12px;
+  color: var(--accent-blue);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  line-height: 1.7;
+  text-shadow: 0 0 8px rgba(109, 189, 255, 0.4);
+}
+
+.tech-card p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.card-index {
+  display: inline-flex;
+  margin-bottom: 12px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--accent-gold);
+}
+
+.card-chrome {
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  z-index: 1;
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tech-list li {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(14, 18, 38, 0.86);
+  color: var(--accent-gold);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tech-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: var(--accent-blue);
+  filter: saturate(1.15) brightness(1.1);
+  box-shadow:
+    0 0 0 1px rgba(255, 205, 117, 0.2),
+    0 0 22px rgba(109, 189, 255, 0.28),
+    0 0 34px rgba(255, 205, 117, 0.12);
+}
+
+.tech-card:hover h3 {
+  animation: titlePulse 420ms steps(4, end) infinite;
+}
+
+.tech-card:hover p,
+.tech-card:hover .tech-list li {
+  animation: textJitter 260ms steps(2, end) infinite;
+}
+
+@keyframes arcadeScan {
+  0% {
+    transform: translateY(-32px) skewX(-24deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(240px) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .tech-stack-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .frame {
+    padding: 32px 20px 24px;
+  }
+
+  .arcade-header {
+    flex-direction: column;
+  }
+
+  .tech-stack-grid {
+    grid-template-columns: 1fr;
+  }
+}

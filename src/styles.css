@@ -23,10 +23,80 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg-deep);
+  background:
+    radial-gradient(circle at top, rgba(65, 166, 246, 0.1), transparent 24%),
+    radial-gradient(circle at 80% 20%, rgba(239, 125, 87, 0.08), transparent 28%),
+    linear-gradient(180deg, #090d1c 0%, var(--bg-deep) 40%, #111729 100%);
   color: var(--text-light);
   font-family: 'JetBrains Mono', monospace;
   image-rendering: pixelated;
+}
+.arcade-frame::before,
+.arcade-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.arcade-frame::before {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 14%, transparent 86%, rgba(255, 255, 255, 0.05)),
+    repeating-linear-gradient(180deg, rgba(111, 198, 255, 0.05) 0 2px, transparent 2px 6px);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+
+.arcade-frame::after {
+  background: radial-gradient(circle at center, transparent 40%, rgba(0, 0, 0, 0.18));
+  opacity: 0.95;
+}
+.arcade-frame {
+  position: relative;
+}
+.arcade-frame.is-active {
+  box-shadow:
+    0 0 0 1px rgba(255, 205, 117, 0.18),
+    0 0 24px rgba(109, 189, 255, 0.14),
+    0 0 48px rgba(109, 189, 255, 0.08);
+}
+.frame {
+  position: relative;
+  max-width: 1080px;
+  border: 3px solid var(--border);
+  background:
+    radial-gradient(circle at top, rgba(116, 160, 255, 0.18), transparent 38%),
+    radial-gradient(circle at 70% 0%, rgba(255, 205, 117, 0.14), transparent 22%),
+    linear-gradient(180deg, #0c1226fc, rgba(8, 12, 26, 0.99));
+  padding: 40px 32px 32px;
+  overflow: hidden;
+}
+
+.arcade-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+.arcade-tag{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arcade-tag::before{
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 12px currentColor;
 }
 
 .pixel-font {
@@ -38,5 +108,37 @@ body {
   * {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+@keyframes arcadeFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -3px;
+  }
+}
+@keyframes titlePulse {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(109, 189, 255, 0.4);
+  }
+  50% {
+    text-shadow: 0 0 14px rgba(109, 189, 255, 0.8), 0 0 26px rgba(255, 205, 117, 0.34);
+  }
+}
+
+@keyframes textJitter {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(1px);
+  }
+  50% {
+    transform: translateX(-1px);
+  }
+  75% {
+    transform: translateX(1px);
   }
 }

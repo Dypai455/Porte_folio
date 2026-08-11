@@ -1,0 +1,41 @@
+<section appChapterVisible [chapterId]="4" chapterLabel="TECH STACK" [chapterThreshold]="0.15" (chapterEnter)="enter.emit($event)" class="chapter-section">
+    <div #scrollContainer class="scroll-container">
+        <div class="sticky-stage">
+            <div class="chapter-content">
+                <div class="chapter-title">
+                    <h1 class="pixel-font">TECH STACK</h1>
+                </div>
+
+                <div class="maincadre">
+                    <div class="frame arcade-frame">
+                        <div class="arcade-header">
+                            <span class="arcade-tag">STAGE 04</span>
+                            <span class="arcade-tag">OUTILS & LANGAGES</span>
+                        </div>
+                        <p class="intro-copy">voici les armes à la disposition de votre aventurier</p>
+
+                        <div class="tech-stack-grid">
+                            @for (group of techGroups; track group.title; let index = $index) {
+                                <article
+                                    class="tech-card"
+                                    [style.animationDelay]="cardDelay(index)"
+                                >
+                                    <span class="card-chrome"></span>
+                                    <span class="card-index">{{ group.kicker }}</span>
+                                    <h3>{{ group.title }}</h3>
+                                    <p>{{ group.detail }}</p>
+
+                                    <ul class="tech-list" [attr.aria-label]="group.title">
+                                        @for (tech of group.technologies; track tech) {
+                                            <li>{{ tech }}</li>
+                                        }
+                                    </ul>
+                                </article>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

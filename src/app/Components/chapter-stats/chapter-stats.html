@@ -1,4 +1,4 @@
-<section appChapterVisible [chapterId]="1" chapterLabel="CRÉATION DE PERSONNAGE" (chapterEnter)="onEnter($event)">
+<section appChapterVisible [chapterId]="1" chapterLabel="CREATION DE PERSONNAGE" [chapterThreshold]="0.15" (chapterEnter)="enter.emit($event)" >
   <div #scrollContainer class="scroll-container">
     <div class="sticky-stage">
       <div class="chapter-content">
@@ -6,11 +6,14 @@
           <h1 class="pixel-font">CRÉATION DE PERSONNAGE</h1>
         </div>
         <div class="maincadre">
-          <div class="picture">
+          <div class="picture ">
             <canvas #stageCanvas class="stage" width="400" height="400"></canvas>
           </div>
           
-          <div class="frame">
+          <div class="frame arcade-frame">
+            <div class="arcade-header">
+              <span class="arcade-tag">STAGE 01</span>
+            </div>
             <p>Chaque aventurier commence avec ses propres statistiques. Voici les miennes.</p>
             <div>
               <div class="stat-row" *ngFor="let stat of stats">
@@ -37,6 +40,7 @@
   <div *ngIf="selectedHobby() as hobby" class="hobby-modal-backdrop" (click)="closeHobby()">
     <div class="hobby-modal" (click)="$event.stopPropagation()">
       <button type="button" class="hobby-modal-close" (click)="closeHobby()">×</button>
+      <span class="competence-modal-kicker">Détails du hobby</span>
       <h4 class="hobby-modal-title">{{ hobby.title }}</h4>
       <p>{{ hobby.description }}</p>
     </div>
