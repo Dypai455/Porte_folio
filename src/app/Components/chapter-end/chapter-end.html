@@ -1,0 +1,77 @@
+<section appChapterVisible [chapterId]="5" chapterLabel="CONTACT" [chapterThreshold]="0.15" (chapterEnter)="enter.emit($event)" class="chapter-section">
+	<div #scrollContainer class="scroll-container">
+		<div class="sticky-stage">
+			<div class="chapter-content">
+				<div class="chapter-title">
+					<h1 class="pixel-font">CONTACT</h1>
+				</div>
+
+				<div class="maincadre">
+					<div class="frame arcade-frame">
+						<div class="arcade-header">
+							<span class="arcade-tag">FINAL BOSS</span>
+							<span class="arcade-tag">MESSAGE & CV</span>
+						</div>
+
+						<p class="intro-copy">Si tu veux discuter d'un projet, d'une opportunite ou simplement laisser un message, n'hesite pas a me contacter !</p>
+
+						<div class="contact-layout">
+							<aside class="contact-panel">
+								<div class="panel-badge">MISSION</div>
+								<h2>Restons en contact</h2>
+
+								<ul class="highlight-list">
+									@for (highlight of contactHighlights; track highlight) {
+										<li>{{ highlight }}</li>
+									}
+								</ul>
+
+								<a class="cta-button is-secondary">
+									Telecharger mon CV
+								</a>
+							</aside>
+
+							<form class="contact-form" [formGroup]="contactForm" (ngSubmit)="submitContact()">
+								<div class="field-grid">
+									<label class="form-group">
+										<span>Nom</span>
+										<input type="text" formControlName="name" placeholder="Ton nom" />
+									</label>
+
+									<label class="form-group">
+										<span>Email</span>
+										<input type="email" formControlName="email" placeholder="ton@mail.com" />
+									</label>
+								</div>
+
+								<label class="form-group">
+									<span>Sujet</span>
+									<input type="text" formControlName="subject" placeholder="Sujet du message" />
+								</label>
+
+								<label class="form-group">
+									<span>Message</span>
+									<textarea
+										formControlName="message"
+										rows="6"
+										placeholder="Ecris ton message ici..."
+									></textarea>
+								</label>
+
+								<div class="cta-row">
+									<button type="submit" class="cta-button">
+										Envoyer le message
+									</button>
+								</div>
+
+								@if (feedback()) {
+									<p class="form-feedback">{{ feedback() }}</p>
+								}
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

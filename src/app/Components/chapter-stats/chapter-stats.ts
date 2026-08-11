@@ -171,7 +171,7 @@ export class ChapterStats implements AfterViewInit, OnDestroy {
 
     const canvas = this.canvasContext.canvas;
     this.canvasContext.clearRect(0, 0, canvas.width, canvas.height);
-    this.canvasContext.fillStyle = '#202b47';
+    this.canvasContext.fillStyle = '#0c1226fc';
     this.canvasContext.fillRect(0, 0, canvas.width, canvas.height);
 
     const sourceAspectRatio = image.naturalWidth / image.naturalHeight;
@@ -221,7 +221,7 @@ export class ChapterStats implements AfterViewInit, OnDestroy {
 
     const canvas = canvasContext.canvas;
     canvasContext.clearRect(0, 0, canvas.width, canvas.height);
-    canvasContext.fillStyle = '#202b47';
+    canvasContext.fillStyle = '#0c1226fc';
     canvasContext.fillRect(0, 0, canvas.width, canvas.height);
   }
 

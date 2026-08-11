@@ -1,0 +1,300 @@
+/* style pour le chapitre achievement */
+.chapter-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px 60px;
+}   
+/* style pour le cadre du chapitre achievement */
+.frame {
+  position: relative;
+  max-width: 1080px;
+  border: 3px solid var(--border);
+  background:
+    radial-gradient(circle at top, rgba(116, 160, 255, 0.18), transparent 38%),
+    radial-gradient(circle at 70% 0%, rgba(255, 205, 117, 0.14), transparent 22%),
+    linear-gradient(180deg, rgba(12, 18, 38, 0.99), rgba(8, 12, 26, 0.99));
+  padding: 40px 32px 32px;
+  overflow: hidden;
+}
+/* style pour le texte du chapitre achievement */
+.tree-frame p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+/* style pour le titre du chapitre achievement */
+h1 {
+  color: var(--accent-blue);
+  margin-bottom: 24px;
+}
+.maincadre {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.scroll-container {
+  position: relative;
+  height: 280vh;
+}
+.sticky-stage {
+  position: sticky;
+  top: 25%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.chapter-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.arcade-frame::before,
+.arcade-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.arcade-frame::before {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 14%, transparent 86%, rgba(255, 255, 255, 0.05)),
+    repeating-linear-gradient(180deg, rgba(111, 198, 255, 0.05) 0 2px, transparent 2px 6px);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+
+.arcade-frame::after {
+  background: radial-gradient(circle at center, transparent 40%, rgba(0, 0, 0, 0.18));
+  opacity: 0.95;
+}
+
+.arcade-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.achivement-card {
+  position: relative;
+  min-height: 180px;
+  border: 3px solid var(--border);
+  background:
+    linear-gradient(180deg, rgba(27, 35, 63, 0.98), rgba(10, 14, 30, 0.98)),
+    radial-gradient(circle at top, rgba(109, 189, 255, 0.15), transparent 45%);
+  padding: 20px 16px 18px;
+  color: var(--text-light);
+  text-align: left;
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 0 0 rgba(0, 0, 0, 0);
+  overflow: hidden;
+  will-change: transform, opacity;
+  animation: arcadeEntry 700ms steps(12, end) both, arcadeFloat 3.4s ease-in-out infinite;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, filter 220ms ease;
+}
+
+@keyframes arcadeEntry {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.76) rotateX(18deg);
+    filter: saturate(0.2) brightness(1.9);
+  }
+  24% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.08) rotateX(0deg);
+    filter: saturate(2) brightness(1.5);
+  }
+  48% {
+    transform: translateY(2px) scale(0.95) rotate(-1deg);
+  }
+  68% {
+    transform: translateY(-2px) scale(1.02) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+    filter: saturate(1) brightness(1);
+  }
+}
+
+@keyframes arcadeScan {
+  0% {
+    transform: translateY(-32px) skewX(-24deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(240px) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+
+.tree-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chapter-title {
+  width: 100%;
+  gap: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chapter-subtitle {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.arcade-frame {
+  position: relative;
+}
+
+.intro-copy {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+.achivement-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.achivement-card::before,
+.achivement-card::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.achivement-card::before {
+  inset: 0;
+  background: linear-gradient(135deg, rgba(109, 189, 255, 0.16), transparent 40%, rgba(255, 205, 117, 0.08));
+  opacity: 0.85;
+}
+
+.achivement-card::after {
+  left: -20%;
+  top: 0;
+  width: 140%;
+  height: 14px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateY(-20px) skewX(-24deg);
+  animation: arcadeScan 2.8s linear infinite;
+}
+
+.achivement-card h3,
+.achivement-card p,
+.card-index {
+  position: relative;
+  z-index: 1;
+}
+
+.achivement-card h3 {
+  margin: 0 0 12px;
+  color: var(--accent-blue);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  line-height: 1.7;
+  text-shadow: 0 0 8px rgba(109, 189, 255, 0.4);
+}
+
+.achivement-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.card-index {
+  display: inline-flex;
+  margin-bottom: 12px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--accent-gold);
+}
+
+.card-chrome {
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  z-index: 1;
+}
+
+.achivement-card:hover,
+.achivement-card:focus-visible {
+  transform: translateY(-4px) scale(1.02);
+  border-color: var(--accent-blue);
+  filter: saturate(1.15) brightness(1.1);
+  box-shadow:
+    0 0 0 1px rgba(255, 205, 117, 0.2),
+    0 0 22px rgba(109, 189, 255, 0.28),
+    0 0 34px rgba(255, 205, 117, 0.12);
+}
+
+.achivement-card:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+.achivement-card:hover h3 {
+  animation: titlePulse 420ms steps(4, end) infinite;
+}
+
+.achivement-card:hover p {
+  animation: textJitter 260ms steps(2, end) infinite;
+}
+
+.arcade-frame.is-active {
+  box-shadow:
+    0 0 0 1px rgba(255, 205, 117, 0.18),
+    0 0 24px rgba(109, 189, 255, 0.14),
+    0 0 48px rgba(109, 189, 255, 0.08);
+}
+
+@media (max-width: 1100px) {
+  .achivement-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .frame {
+    padding: 32px 20px 24px;
+  }
+
+  .arcade-header {
+    flex-direction: column;
+  }
+
+  .achivement-grid {
+    grid-template-columns: 1fr;
+  }
+}

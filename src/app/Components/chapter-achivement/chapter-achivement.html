@@ -1,0 +1,36 @@
+<section appChapterVisible [chapterId]="3" chapterLabel="ACHIVEMENTS" [chapterThreshold]="0.15" (chapterEnter)="onEnter($event)" class="chapter-section">
+    <div #scrollContainer class="scroll-container">
+        <div class="sticky-stage">
+            <div class="chapter-content">
+                <div class="chapter-title">
+                    <h1 class="pixel-font">RÉALISATIONS</h1>
+
+                </div>
+
+                <div class="maincadre">
+                    <div class="frame arcade-frame" [class.is-active]="revealed()">
+                        <div class="arcade-header">
+                            <span class="arcade-tag">STAGE 03</span>
+                        </div>
+                        <p class="intro-copy">Voici quelques réalisations que j'ai accomplies au cours de mon parcours</p>
+                        <div class="achivement-grid">
+                            <button
+                                type="button"
+                                *ngFor="let achivement of visibleAchievements; let index = index"
+                                class="achivement-card arcade-card"
+                                [style.animationDelay]="arcadeDelay(index)"
+                                [style.opacity]="opacityFor(achivement.revealAt, 0.2)"
+                                [style.transform]="translateFor(achivement.revealAt, 24, 0.2)"
+                            >
+                                <span class="card-chrome"></span>
+                                <span class="card-index">0{{ index + 1 }}</span>
+                                <h3>{{ achivement.title }}</h3>
+                                <p>{{ achivement.detail }}</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -5,13 +5,27 @@ import { ChapterVisible } from '../../directives/chapter-visible';
 interface LeafCompetence {
   title: string;
   detail: string;
+  description: string;
   revealAt: number;
 }
 
 interface BranchCompetence {
   title: string;
   detail: string;
+  description: string;
   leaves: LeafCompetence[];
+}
+
+interface RootCompetence {
+  title: string;
+  detail: string;
+  description: string;
+}
+
+interface CompetenceNodeDetails {
+  title: string;
+  detail: string;
+  description: string;
 }
 
 @Component({
@@ -25,39 +39,59 @@ export class ChapterCompetences implements AfterViewInit, OnDestroy {
   @ViewChild('scrollContainer', { static: true }) scrollContainerRef!: ElementRef<HTMLElement>;
 
   readonly progress = signal(0);
+  readonly selectedNode = signal<CompetenceNodeDetails | null>(null);
 
   readonly rootRevealAt = 0.06;
   readonly branchRevealAt = 0.22;
 
+  readonly rootNode: RootCompetence = {
+    title: 'Maîtrise de l’ordinateur',
+    detail: 'Utilisation fluide des outils numériques au quotidien',
+    description:
+      'Je travaille confortablement avec un environnement informatique complet: gestion de fichiers, navigation, installation d’outils, organisation de projets et adaptation rapide à de nouveaux logiciels.',
+  };
+
   readonly branches: BranchCompetence[] = [
     {
       title: 'Programmation',
-      detail: 'Créer, structurer et corriger du code en gardant une logique claire et lisible.',
+      detail: 'Concevoir des solutions logicielles claires et maintenables',
+      description:
+        'Cette branche représente ma capacité à structurer un projet, comprendre une logique métier et transformer une idée en application fonctionnelle avec une attention particulière à la lisibilité et à la cohérence.',
       leaves: [
         {
           title: 'Programmation web',
-          detail: 'Interfaces web, intégration, composants et mise en page responsive.',
+          detail: 'Créer des interfaces et des interactions pour le web',
+          description:
+            'Je développe des interfaces web en cherchant à équilibrer lisibilité, réactivité et expérience utilisateur. J’aime traduire une maquette ou une intention en une page vivante et fiable.',
           revealAt: 0.42,
         },
         {
           title: 'Programmation d’application mobile',
-          detail: 'Concevoir des expériences mobiles fluides et adaptées aux usages nomades.',
+          detail: 'Adapter une logique produit à un usage mobile',
+          description:
+            'Sur mobile, je m’attache à simplifier les parcours, à garder des interfaces compactes et à préserver une navigation fluide malgré les contraintes d’écran et de contexte d’utilisation.',
           revealAt: 0.58,
         },
       ],
     },
     {
       title: 'Réseau',
-      detail: 'Comprendre la circulation des données et sécuriser les échanges entre systèmes.',
+      detail: 'Comprendre et organiser les échanges entre équipements',
+      description:
+        'Cette branche couvre ma compréhension des bases réseau, de la circulation des données et de la manière dont on structure un environnement technique pour qu’il soit exploitable et stable.',
       leaves: [
         {
           title: 'Mise en place d’une architecture réseau',
-          detail: 'Organiser les services, les flux et les rôles de chaque équipement.',
+          detail: 'Poser une structure réseau cohérente',
+          description:
+            'Je sais raisonner sur la répartition des équipements, la logique des accès et les besoins de communication pour construire une architecture qui répond à un usage précis.',
           revealAt: 0.74,
         },
         {
           title: 'Configuration d’équipement réseau',
-          detail: 'Régler les switchs, routeurs et paramètres de connectivité essentiels.',
+          detail: 'Paramétrer les équipements pour un fonctionnement fiable',
+          description:
+            'Je peux intervenir sur la configuration d’équipements afin d’assurer leur intégration dans un réseau, avec une attention particulière à la cohérence et au diagnostic en cas de problème.',
           revealAt: 0.88,
         },
       ],
@@ -86,6 +120,15 @@ export class ChapterCompetences implements AfterViewInit, OnDestroy {
 
   onEnter(evt: { id: number; label: string }): void {
     this.enter.emit(evt);
+  }
+
+  openNode(node: CompetenceNodeDetails): void {
+    this.selectedNode.set(null);
+    this.selectedNode.set(node);
+  }
+
+  closeNode(): void {
+    this.selectedNode.set(null);
   }
 
   animationProgress(revealAt: number, width = 0.18): number {

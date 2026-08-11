@@ -19,4 +19,21 @@ describe('ChapterCompetences', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should open and close the competence modal from a node click', () => {
+    fixture.detectChanges();
+
+    const rootButton = fixture.nativeElement.querySelector('.tree-root') as HTMLButtonElement;
+    rootButton.click();
+    fixture.detectChanges();
+
+    const modalTitle = fixture.nativeElement.querySelector('.competence-modal-title') as HTMLElement;
+    expect(modalTitle.textContent?.trim()).toBe(component.rootNode.title);
+
+    const closeButton = fixture.nativeElement.querySelector('.competence-modal-close') as HTMLButtonElement;
+    closeButton.click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.competence-modal-backdrop')).toBeNull();
+  });
 });

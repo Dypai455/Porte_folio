@@ -25,14 +25,6 @@
   display: flex;
   justify-content: center;
 }
-.frame {
-  position: relative; 
-  max-height: 400px;
-  max-width: 720px;
-  border: 3px solid var(--border); 
-  background: var(--bg-panel);
-  padding: 40px 32px;
-}
 h1 { 
   color: var(--accent-blue); 
   margin-bottom: 24px; 
@@ -153,9 +145,17 @@ h3{
   position: relative;
   width: min(100%, 420px);
   border: 3px solid var(--border);
-  background: var(--bg-panel);
+  background: linear-gradient(180deg, rgba(18, 23, 46, 0.98), rgba(11, 15, 32, 0.98));
   padding: 28px 24px 24px;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+.competence-modal-kicker {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
 }
 .hobby-modal h4 {
   margin: 0 0 12px;

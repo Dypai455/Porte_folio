@@ -1,4 +1,38 @@
-<app-hub-bar [currentChapter]="currentChapter" [currentLabel]="currentLabel"></app-hub-bar>
-<app-chapter-title (enter)="onChapterEnter($event)"></app-chapter-title>
-<app-chapter-stats (enter)="onChapterEnter($event)"></app-chapter-stats>
-<app-chapter-competences (enter)="onChapterEnter($event)"></app-chapter-competences>
+<div class="space-background" aria-hidden="true">
+	<div class="space-glow space-glow-left"></div>
+	<div class="space-glow space-glow-right"></div>
+	<div class="space-grid"></div>
+	<div class="space-stars space-stars-a"></div>
+	<div class="space-stars space-stars-b"></div>
+
+	@for (ship of spaceShips; track ship.id) {
+		<div
+			class="space-ship"
+			[class.is-reverse]="ship.lane === 'right'"
+			[style.top]="ship.top"
+			[style.animationDuration]="ship.duration"
+			[style.animationDelay]="ship.delay"
+			[style.--ship-scale]="ship.scale"
+			[style.--ship-tone]="ship.color"
+			[style.--fire-delay]="ship.fireDelay"
+		>
+			<span class="ship-wing ship-wing-left"></span>
+			<span class="ship-wing ship-wing-right"></span>
+			<span class="ship-core"></span>
+			<span class="ship-cockpit"></span>
+			<span class="ship-engine"></span>
+			<span class="ship-blaster"></span>
+		</div>
+	}
+</div>
+
+<div class="app-shell">
+	<app-hub-bar [currentChapter]="currentChapter" [currentLabel]="currentLabel"></app-hub-bar>
+	<app-chapter-title (enter)="onChapterEnter($event)"></app-chapter-title>
+	<app-chapter-stats (enter)="onChapterEnter($event)"></app-chapter-stats>
+	<app-chapter-competences (enter)="onChapterEnter($event)"></app-chapter-competences>
+	<app-chapter-achivement (enter)="onChapterEnter($event)"></app-chapter-achivement>
+	<app-tech-stack (enter)="onChapterEnter($event)"></app-tech-stack>
+	<app-lecteur-musique></app-lecteur-musique>
+	<app-chapter-end (enter)="onChapterEnter($event)"></app-chapter-end>
+</div>
